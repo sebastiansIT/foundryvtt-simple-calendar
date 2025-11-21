@@ -43,7 +43,7 @@ export default class NoteManager {
      * Checks to see if the journal director for SC notes exists and creates it if it does not
      */
     public async createJournalDirectory() {
-        const journalDirectory = (<Game>game).journal?.directory;
+        const journalDirectory = (<Game>game).journal;
         if (journalDirectory) {
             this.noteDirectory = journalDirectory.folders.find((f) => {
                 return f.getFlag(ModuleName, "root");
