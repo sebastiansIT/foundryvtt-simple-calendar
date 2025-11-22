@@ -378,7 +378,7 @@ describe("API Class Tests", () => {
     });
 
     test("Get Current Calendar", () => {
-        expect(API.getCurrentCalendar).toThrowError(/toConfig/);
+        expect(API.getCurrentCalendar).toThrow(/toConfig/);
         expect(API.getCurrentCalendar()).toStrictEqual(tCal.toConfig());
     });
 
@@ -456,7 +456,7 @@ describe("API Class Tests", () => {
     });
 
     test("Get Notes", () => {
-        expect(API.getNotes).toThrowError();
+        expect(API.getNotes).toThrow();
 
         jest.spyOn(NManager, "getNotes").mockImplementation(() => {
             return [new NoteStub("asd")];
@@ -465,7 +465,7 @@ describe("API Class Tests", () => {
     });
 
     test("Get Notes For Day", () => {
-        expect(API.getNotesForDay).toThrowError();
+        expect(API.getNotesForDay).toThrow();
         jest.spyOn(NManager, "getNotesForDay").mockImplementation(() => {
             return [new NoteStub("asd")];
         });
