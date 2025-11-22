@@ -491,14 +491,15 @@ describe("Calendar Class Tests", () => {
 
     test("Change Month", () => {
         const d = new Date();
-        tCal.changeMonth(1);
-        expect(tCal.months[d.getMonth()].visible).toBe(false);
-        expect(tCal.months[(d.getMonth() + 1) % tCal.months.length].visible).toBe(true);
+        tCal.changeMonth(1); // next Month
+        expect(tCal.months[d.getMonth()].visible).toBe(false); // akt. month should not visible
+        expect(tCal.months[(d.getMonth() + 1) % tCal.months.length].visible).toBe(true); // next month should be visable
 
         const curVisYear = tCal.year.visibleYear;
-        tCal.changeMonth(tCal.months.length + 1);
-        expect(tCal.months[(d.getMonth() + 2) % tCal.months.length].visible).toBe(true);
-        expect(tCal.year.visibleYear).toBe(curVisYear + 1);
+        tCal.changeMonth(-1 * (tCal.getMonth()?.numericRepresentation??1 -1)); // set to january of actual year
+        tCal.changeMonth(tCal.months.length + 1); // one year and one month later 
+        expect(tCal.months[1].visible).toBe(true); // february should be visable
+        expect(tCal.year.visibleYear).toBe(curVisYear + 1); 
 
         tCal.resetMonths("visible");
         tCal.months[10].visible = true;
