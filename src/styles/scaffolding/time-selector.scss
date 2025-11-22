@@ -1,4 +1,6 @@
-@import "../variables";
+@use "../variables";
+@use "../mixin/scrollbar";
+@use "../mixin/sizing";
 
 .simple-calendar{
   &.window-app{
@@ -6,38 +8,38 @@
       .fsc-time-selector{
         display: flex;
         justify-content: space-evenly;
-        margin: $spacer-half 0;
+        margin: variables.$spacer-half 0;
         color: var(--time-selector-color);
         .fsc-ts-inputs{
           position: relative;
           display: flex;
           flex-direction: row;
           flex-wrap: nowrap;
-          margin-bottom: pxToRem(5);
-          border-radius: pxToRem(5);
+          margin-bottom: sizing.pxToRem(5);
+          border-radius: sizing.pxToRem(5);
           border: 1px solid var(--time-selector-input-border-color);
           background-color: var(--time-selector-input-bg-color);
 
           input{
-            width: $spacer * 2;
+            width: sizing.$spacer * 2;
             border: unset;
-            border-radius: pxToRem(5);
+            border-radius: sizing.pxToRem(5);
             margin: 0 2px;
             text-align: center;
           }
 
           .fsc-dropdown{
             position: absolute;
-            bottom: pxToRem(23);
-            width: $spacer * 3;
-            max-height: pxToRem(150);
+            bottom: sizing.pxToRem(23);
+            width: sizing.$spacer * 3;
+            max-height: sizing.pxToRem(150);
             margin: 0;
             padding: 0;
             border: 1px solid var(--time-selector-input-bg-color);
             z-index: 100;
             overflow-y: scroll;
             background-color: var(--time-selector-input-bg-color);
-            @include scrollbar();
+            @include scrollbar.scrollbar();
 
             &.fsc-hide{
               display: none;
@@ -53,7 +55,7 @@
 
             li{
               list-style: none;
-              padding: $spacer-quarter $spacer-half;
+              padding: variables.$spacer-quarter variables.$spacer-half;
               &:nth-child(even){
                 background-color: var(--time-selector-option-bg-even-color);
               }
@@ -66,8 +68,8 @@
 
         .fsc-time-spacer{
           font-size: 1.5rem;
-          margin-top: -$spacer-quarter;
-          padding: 0 $spacer-quarter
+          margin-top: -(variables.$spacer-quarter);
+          padding: 0 variables.$spacer-quarter
         }
 
         .fa-clock{
@@ -80,7 +82,7 @@
       .fsc-add-time, .fsc-remove-time{
         display: flex;
         justify-content: space-evenly;
-        margin: $spacer 0;
+        margin: sizing.$spacer 0;
         button{
           flex: 0 1 50% !important;
         }

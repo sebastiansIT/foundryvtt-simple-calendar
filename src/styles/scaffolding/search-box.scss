@@ -1,4 +1,6 @@
-@import "../variables";
+@use "../variables";
+@use "../mixin/sizing";
+
 .simple-calendar{
   &.window-app{
     .window-content{
@@ -7,14 +9,14 @@
         flex-direction: row;
         flex-wrap: nowrap;
         align-items: stretch;
-        padding: $spacer-half;
-        font-size: pxToRem(14);
+        padding: variables.$spacer-half;
+        font-size: sizing.pxToRem(14);
 
         input{
           border-top-right-radius: 0;
           border-bottom-right-radius: 0;
           border-right-width: 0;
-          height: pxToRem(26);
+          height: sizing.pxToRem(26);
           color: var(--search-box-color) !important;
           &::placeholder{
             color:var(--search-box-placeholder-color);
@@ -23,7 +25,7 @@
         }
         .fsc-control{
           box-shadow: unset;
-          width: pxToRem(35);
+          width: sizing.pxToRem(35);
           border-radius: 0;
           margin: 0;
           border-left-width: 0;

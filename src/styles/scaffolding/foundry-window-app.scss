@@ -1,10 +1,13 @@
-@import "src/styles/variables";
+@use "../variables";
+@use "../mixin/scrollbar";
+@use "../mixin/sizing";
+
 .simple-calendar{
   &.window-app{
     .fsc-main-wrapper{
       display: flex;
       flex-direction: column;
-      padding: $spacer-half;
+      padding: variables.$spacer-half;
 
       .fsc-section{
         display: flex;
@@ -22,18 +25,18 @@
         }
       }
       .fsc-spacer{
-        margin: 0 0 $spacer-half 0;
+        margin: 0 0 variables.$spacer-half 0;
         flex: 1;
       }
       .fsc-spacer-small{
-        height: $spacer-half;
+        height: variables.$spacer-half;
       }
     }
     .fsc-controls{
       flex: 1;
       display: flex;
       flex-direction: column;
-      margin-bottom: $spacer-half;
+      margin-bottom: variables.$spacer-half;
 
       &.fsc-unit-controls{
         flex-direction: row;
@@ -41,13 +44,13 @@
         align-items: stretch;
 
         .fsc-control-group{
-          margin-right: $spacer-quarter;
+          margin-right: variables.$spacer-quarter;
           &:last-child{
             margin-right: 0;
           }
         }
         .fa-minus, .fa-plus{
-          font-size: pxToRem(10);
+          font-size: sizing.pxToRem(10);
         }
       }
 
@@ -58,23 +61,23 @@
       button{
         svg{
           height: 1.125rem;
-          margin-bottom: -$spacer-quarter;
+          margin-bottom: -(variables.$spacer-quarter);
         }
       }
     }
 
     .fsc-actions-list{
-      flex: 0 0 pxToRem(62);
+      flex: 0 0 sizing.pxToRem(62);
       display: flex;
       flex-direction: column;
-      width: pxToRem(62);
+      width: sizing.pxToRem(62);
       overflow-y: auto;
       overflow-x: hidden;
-      margin-left: $spacer-half;
-      padding: 0 $spacer-half;
+      margin-left: variables.$spacer-half;
+      padding: 0 variables.$spacer-half;
 
       button.fsc-control{
-        margin: 0 0 $spacer-half 0!important;
+        margin: 0 0 variables.$spacer-half 0!important;
         font-weight: 600;
         white-space: nowrap;
       }
@@ -86,7 +89,7 @@
         margin: auto 0;
 
         .fsc-control{
-          font-size: pxToRem(12);
+          font-size: sizing.pxToRem(12);
           padding: 0.125rem 0;
           margin-right: 2px;
           margin-bottom: 0;
@@ -105,16 +108,16 @@
 
     .fsc-side-drawer{
       position: absolute;
-      top: pxToRem(30);
+      top: sizing.pxToRem(30);
       background-color: var(--side-drawer-bg-color);
       background-image: var(--side-drawer-bg-image);
       border: 1px solid var(--side-drawer-border-color);
       border-image: var(--side-drawer-border-image);
       color: var(--side-drawer-color);
       height: 75%;
-      min-width: pxToRem(300);
+      min-width: sizing.pxToRem(300);
       z-index: -1;
-      box-shadow: 2px 2px pxToRem(10) #000000ab;
+      box-shadow: 2px 2px sizing.pxToRem(10) #000000ab;
       &.sc-right{
         left: 25%;
         border-left: 0;
@@ -146,31 +149,31 @@
       }
       h2{
         border-bottom-color: var(--heading-border-color);
-        font-size: pxToRem(22);
+        font-size: sizing.pxToRem(22);
         font-family: var(--heading-font-family);
-        padding: $spacer-half $spacer-half 0;
+        padding: variables.$spacer-half variables.$spacer-half 0;
       }
       h3{
-        font-size: pxToRem(17.5);
+        font-size: sizing.pxToRem(17.5);
         font-family: var(--heading-font-family);
       }
       em{
-        font-size: pxToRem(14);
-        padding: 0 $spacer-half;
+        font-size: sizing.pxToRem(14);
+        padding: 0 variables.$spacer-half;
       }
     }
 
     .fsc-calendar-list{
-      @include scrollbar();
+      @include scrollbar.scrollbar();
       overflow-y: auto;
 
       .fsc-calendar-display{
         display: flex;
         flex-direction: row;
         border: 1px solid var(--cal-list-active-border-color);
-        border-radius: pxToRem(5);
-        margin: $spacer-half;
-        padding: $spacer-half;
+        border-radius: sizing.pxToRem(5);
+        margin: variables.$spacer-half;
+        padding: variables.$spacer-half;
         cursor: pointer;
         color: var(--cal-list-color);
         &:hover{
@@ -201,7 +204,7 @@
         .fsc-calendar-name{
           font-size: 1.125rem;
           font-weight: 600;
-          margin-bottom: $spacer-quarter;
+          margin-bottom: variables.$spacer-quarter;
         }
         .fsc-calendar-date{
           display: flex;
@@ -209,15 +212,15 @@
           flex-wrap: nowrap;
           align-items: center;
           font-size: 0.75rem;
-          margin-left: $spacer-half;
+          margin-left: variables.$spacer-half;
           *{
-            margin-right: $spacer-quarter;
+            margin-right: variables.$spacer-quarter;
           }
 
           .fsc-animated-clock{
             svg{
-              width: pxToRem(14);
-              height: pxToRem(14);
+              width: sizing.pxToRem(14);
+              height: sizing.pxToRem(14);
               fill: var(--clock-started-color);
               stroke: var(--clock-started-color);
             }
@@ -226,7 +229,7 @@
         .fsc-calendar-actions{
           display: flex;
           flex-direction: row;
-          margin: $spacer-half (-$spacer-half) (-$spacer-half) ;
+          margin: variables.$spacer-half (-(variables.$spacer-half)) (-(variables.$spacer-half)) ;
           border-top: 1px solid var(--cal-list-active-border-color);
 
           button{
@@ -255,14 +258,14 @@
       flex-direction: column;
 
       .fsc-search-options-header{
-        padding: 0 $spacer-half $spacer-quarter;
+        padding: 0 variables.$spacer-half variables.$spacer-quarter;
         margin: 0;
         border-bottom: 1px solid;
         cursor: pointer;
       }
 
       .fsc-search-options{
-        padding: 0 $spacer-half $spacer-half;
+        padding: 0 variables.$spacer-half variables.$spacer-half;
         overflow: hidden;
         border-left: 1px solid;
         border-right: 1px solid;
@@ -274,13 +277,13 @@
         }
         &.fsc-open{
           visibility: visible;
-          max-height: pxToRem(200);
+          max-height: sizing.pxToRem(200);
         }
 
         p{
           font-size: 0.75rem;
           strong{
-            margin-right: $spacer-quarter;
+            margin-right: variables.$spacer-quarter;
           }
         }
 
@@ -296,10 +299,10 @@
             flex-direction: row;
             flex-wrap: nowrap;
             align-items: center;
-            margin: 0 ($spacer-half * 0.5);
+            margin: 0 (variables.$spacer-half * 0.5);
             input[type="checkbox"]{
-              width: pxToRem(12);
-              height: pxToRem(12);
+              width: sizing.pxToRem(12);
+              height: sizing.pxToRem(12);
               filter: unset;
             }
           }
@@ -308,7 +311,7 @@
       }
 
       .fsc-note-list{
-        padding-top: $spacer-half;
+        padding-top: variables.$spacer-half;
       }
     }
 

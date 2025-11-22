@@ -1,12 +1,14 @@
-@import "../variables";
+@use "../variables";
+@use "../mixin/sizing";
+
 .simple-calendar{
   &.window-app{
     .window-content{
       form{
         .fsc-tab-wrapper{
           .form-group{
-            margin: $spacer-half 0;
-            padding: $spacer-half;
+            margin: variables.$spacer-half 0;
+            padding: variables.$spacer-half;
             border: 1px solid var(--form-group-border-color);
             max-height: 0;
             overflow: hidden;
@@ -20,7 +22,7 @@
             }
             &.fsc-open{
               visibility: visible;
-              max-height: pxToRem(150);
+              max-height: sizing.pxToRem(150);
               &.fsc-no-max-height{
                 max-height: unset;
               }
@@ -64,7 +66,7 @@
             }
             input, select{
               font-family: var(--font-family) !important;
-              font-size: pxToRem(14);
+              font-size: sizing.pxToRem(14);
               border: 1px solid var(--form-group-input-border-color) !important;
               box-shadow: unset !important;
               width: 100%;
@@ -78,7 +80,7 @@
             .fsc-example{
               flex: 0 0 100%;
               text-align: right;
-              padding: $spacer-half 0 0 0;
+              padding: variables.$spacer-half 0 0 0;
             }
             .fsc-radio-group{
               font-size: 0.825rem !important;
@@ -99,17 +101,17 @@
           position: relative;
           border: 1px solid var(--form-group-border-color);
           border-radius: 3px;
-          margin-bottom: $spacer-half;
+          margin-bottom: variables.$spacer-half;
           background-color: var(--form-group-bg-color);
 
           &.fsc-check-group{
-            padding-top: $spacer-half;
-            padding-bottom: $spacer-half;
+            padding-top: variables.$spacer-half;
+            padding-bottom: variables.$spacer-half;
             label{
               display: flex;
               align-items: center;
               position: relative;
-              padding: 0 ($spacer-half * 0.5) 0 0;
+              padding: 0 (variables.$spacer-half * 0.5) 0 0;
             }
           }
 
@@ -118,30 +120,30 @@
             top: 0;
             left: 0;
             height: 100%;
-            padding: ($spacer * .75) $spacer-half;
+            padding: (sizing.$spacer * .75) variables.$spacer-half;
             pointer-events: none;
             border: 1px solid transparent;
             transform-origin: 0 0;
             transition: opacity .1s ease-in-out,transform .1s ease-in-out;
-            font-size: $font-size-compact-form-group;
+            font-size: variables.$font-size-compact-form-group;
             color: var(--form-group-label-color);
           }
           > input[type=text], > input[type=number], > input[type=range], > select, > .fsc-date-selector, > .fsc-multiselect{
             background-color: unset !important;
             border: 0;
             border-radius: 0;
-            padding: ($spacer * .75) $spacer-half;
+            padding: (sizing.$spacer * .75) variables.$spacer-half;
             width: 100%;
-            height: calc(($spacer * 2.5) + 2px);
-            font-size: pxToRem(14);
+            height: calc((sizing.$spacer * 2.5) + 2px);
+            font-size: sizing.pxToRem(14);
 
             &::placeholder{
               visibility: hidden;
             }
 
             &:focus, &:not(:placeholder-shown){
-              padding-top: $spacer * 1.125;
-              padding-bottom:  $spacer-half;
+              padding-top: sizing.$spacer * 1.125;
+              padding-bottom:  variables.$spacer-half;
             }
 
             &:focus~label, &:not(:placeholder-shown)~label{
@@ -150,23 +152,23 @@
           }
           > input[type=range]{
             height: unset;
-            padding-top: $spacer * 1.25;
-            margin-top: $spacer * 0.25;
+            padding-top: sizing.$spacer * 1.25;
+            margin-top: sizing.$spacer * 0.25;
           }
           > .fsc-date-selector{
             > input{
               background-color: unset !important;
               border: 0;
-              margin-top: -($spacer-half * 0.5);
-              height: pxToRem(26);
+              margin-top: -(variables.$spacer-half * 0.5);
+              height: sizing.pxToRem(26);
             }
             .fsc-date-selector-calendar-wrapper{
               min-width: 100%;
               &.left-down, &.right-down{
-                top: pxToRem(42);
+                top: sizing.pxToRem(42);
               }
               &.left-up, &.right-up{
-                bottom: pxToRem(42);
+                bottom: sizing.pxToRem(42);
               }
             }
           }
@@ -187,7 +189,7 @@
             top: -3px;
             right: -3px;
             cursor: help;
-            font-size: $spacer;
+            font-size: sizing.$spacer;
             opacity: 0;
             color: var(--form-group-help-icon-color);
           }
@@ -230,7 +232,7 @@
           flex-wrap: nowrap;
           justify-content: flex-start;
           align-items: stretch;
-          margin: $spacer 0;
+          margin: sizing.$spacer 0;
 
           .fsc-compact-form-group{
             margin-bottom: 0;
@@ -238,7 +240,7 @@
 
           >*{
             flex: 1 1 100%;
-            margin-right: $spacer-half;
+            margin-right: variables.$spacer-half;
 
             &:last-child{
               margin-right: 0;

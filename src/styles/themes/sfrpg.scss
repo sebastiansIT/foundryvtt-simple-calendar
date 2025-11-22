@@ -1,4 +1,4 @@
-@import "../variables";
+@use "../variables";
 
 $starfinderFontFamily: "Exo 2", sans-serif;
 $starfinderHexellence: var(--sfrpg-hexellence);
@@ -22,7 +22,7 @@ $theme: (
 
   //Headings
         heading-border-color: var(--color-underline-header),
-        about-heading-border-color: $primary,
+        about-heading-border-color: variables.$primary,
 
   //Dialog Coloring
         app-header-bg-color: transparent,
@@ -38,15 +38,15 @@ $theme: (
         app-color: var(--color-text-dark-primary),
 
   // Compact Coloring
-        comapct-header-control-grey: $gray-400,
-        comapct-header-control-secondary: $secondary-400,
-        comapct-header-control-tertiary: $tertiary-100,
-        comapct-header-control-save: $success-300,
+        comapct-header-control-grey: variables.$gray-400,
+        comapct-header-control-secondary: variables.$secondary-400,
+        comapct-header-control-tertiary: variables.$tertiary-100,
+        comapct-header-control-save: variables.$success-300,
 
   // Dialog section coloring
         section-bg-color: #323552,
         section-border-color: #7096bf,
-        section-color: $white,
+        section-color: variables.$white,
 
   //Side Drawer Coloring
         side-drawer-color: var(--color-text-dark-primary),
@@ -74,12 +74,12 @@ $theme: (
         cal-day-selected-bg-color: #4A9463,
         cal-day-selected-box-shadow-color: #6AB482,
         cal-day-selected-hover-bg-color: #3B754E,
-        cal-note-indicator-bg-color: $secondary,
+        cal-note-indicator-bg-color: variables.$secondary,
         cal-note-reminder-indicator-bg-color: #B86FBE,
         cal-note-indicator-color: var(--color-text-dark-primary),
         cal-moon-group-bg-color: #f2f2f2,
         cal-moon-group-border-color: #7096bf,
-        cal-moon-group-box-shadow-color: $boxShadowColor,
+        cal-moon-group-box-shadow-color: variables.$boxShadowColor,
         cal-moon-text-shadow: rgba(0, 0, 0, 0.4),
 
   //Calendar List Coloring
@@ -91,27 +91,27 @@ $theme: (
 
   //Clock Coloring
         clock-started-color: #6AB482,
-        clock-stopped-color: $danger-300,
-        clock-paused-color: $secondary,
+        clock-stopped-color: variables.$danger-300,
+        clock-paused-color: variables.$secondary,
 
   //Context Menu
         context-menu-color: var(--color-text-dark-primary),
         context-menu-border-color: #B86FBE,
         context-menu-bg-color: rgba(255,255,255,0.95),
         context-menu-action-hover-color: #7F3C85,
-        context-menu-divider-color: $gray-500,
+        context-menu-divider-color: variables.$gray-500,
 
   //Configuration Menu
         config-menu-heading-color: #c41e1e,
-        config-menu-item-border-color: $gray-500,
+        config-menu-item-border-color: variables.$gray-500,
         config-menu-item-color: #235683,
-        config-menu-item-hover-color: $white,
+        config-menu-item-hover-color: variables.$white,
         config-menu-item-hover-bg-color: #c41e1e,
         config-menu-cal-settings-bg-color: rgba(0,0,0,0.15),
         config-menu-cal-selector-bg-color: #323552,
         config-menu-cal-selector-hover-bg-color: #4c5077,
-        config-menu-cal-selector-color: $white,
-        config-menu-cal-selector-hover-color: $white,
+        config-menu-cal-selector-color: variables.$white,
+        config-menu-cal-selector-hover-color: variables.$white,
 
   //Controls
         btn-bg-image: unset,
@@ -121,17 +121,17 @@ $theme: (
         btn-grey-bg-color: rgba(0, 0, 0, 0.05),
         btn-grey-color: var(--color-text-dark-primary),
         btn-grey-bg-hover-color: rgba(0, 0, 0, 0.15),
-        btn-grey-disabled-bg-color: $gray-700,
+        btn-grey-disabled-bg-color: variables.$gray-700,
         btn-primary-border-color: rgba(116, 149, 186, 0.95),
         btn-primary-bg-color: rgba(116, 149, 186, 0.95),
         btn-primary-color: var(--color-text-dark-primary),
         btn-primary-bg-hover-color: rgba(145, 171, 201, 0.95),
         btn-primary-disabled-bg-color: #8595A8,
-        btn-secondary-border-color: rgba($secondary-400,0.95),
-        btn-secondary-bg-color: rgba($secondary-400,0.95),
+        btn-secondary-border-color: rgba(variables.$secondary-400,0.95),
+        btn-secondary-bg-color: rgba(variables.$secondary-400,0.95),
         btn-secondary-color: var(--color-text-dark-primary),
-        btn-secondary-bg-hover-color: rgba($secondary-300,0.95),
-        btn-secondary-disabled-bg-color: rgba($secondary-T400,0.95),
+        btn-secondary-bg-hover-color: rgba(variables.$secondary-300,0.95),
+        btn-secondary-disabled-bg-color: rgba(variables.$secondary-T400,0.95),
         btn-tertiary-border-color: rgba(#B86FBE, 0.95),
         btn-tertiary-bg-color: rgba(#B86FBE, 0.95),
         btn-tertiary-color: var(--color-text-dark-primary),
@@ -141,7 +141,7 @@ $theme: (
         btn-delete-bg-color: rgba(#E85B5B, 0.95),
         btn-delete-color: var(--color-text-dark-primary),
         btn-delete-bg-hover-color: rgba(#EF9292, 0.95),
-        btn-delete-disabled-bg-color: $danger-T400,
+        btn-delete-disabled-bg-color: variables.$danger-T400,
         btn-save-border-color: rgba(74, 148, 99, 0.75),
         btn-save-bg-color: rgba(74, 148, 99, 0.75),
         btn-save-color: var(--color-text-dark-primary),
@@ -161,30 +161,30 @@ $theme: (
 
 
   //Messages
-        message-color: $fontColor,
-        message-warn-bg-color: $secondary-100,
-        message-warn-border-color: $secondary,
-        message-success-bg-color: $success-100,
-        message-success-border-color: $success,
-        message-info-bg-color: $primary,
-        message-info-border-color: $primary,
-        message-danger-bg-color: $danger-100,
-        message-danger-border-color: $danger,
+        message-color: variables.$fontColor,
+        message-warn-bg-color: variables.$secondary-100,
+        message-warn-border-color: variables.$secondary,
+        message-success-bg-color: variables.$success-100,
+        message-success-border-color: variables.$success,
+        message-info-bg-color: variables.$primary,
+        message-info-border-color: variables.$primary,
+        message-danger-bg-color: variables.$danger-100,
+        message-danger-border-color: variables.$danger,
 
 
   //Multi Select
         multi-select-option-bg-color: #f2f2f2,
         multi-select-option-bg-hover-color: #d5d5d5,
-        multi-select-option-border-color: $gray-600,
+        multi-select-option-border-color: variables.$gray-600,
         multi-select-option-color: var(--color-text-dark-primary),
-        multi-select-disabled-bg-color: $gray-700,
-        multi-select-disabled-color: $gray-400,
+        multi-select-disabled-bg-color: variables.$gray-700,
+        multi-select-disabled-color: variables.$gray-400,
 
   //Note Category
         note-cat-color: var(--color-text-dark-primary),
-        note-cat-bg-color: rgba($gray-400,0.95),
+        note-cat-bg-color: rgba(variables.$gray-400,0.95),
         note-cat-box-shadow-color: var(--color-text-dark-primary),
-        note-cat-secondary-bg-color: rgba($secondary-400,0.95),
+        note-cat-secondary-bg-color: rgba(variables.$secondary-400,0.95),
         note-cat-secondary-color: var(--color-text-dark-primary),
         note-cat-success-bg-color: rgba(74, 148, 99, 0.75),
         note-cat-success-color: var(--color-text-dark-primary),
@@ -194,26 +194,26 @@ $theme: (
         note-cat-reminder-color: var(--color-text-dark-primary),
 
   //Note List
-        note-list-note-border-color: $primary-200,
+        note-list-note-border-color: variables.$primary-200,
         note-list-note-bg-hover-color: rgba(0,0,0,0.25),
         note-list-note-hover-color: var(--color-text-dark-primary),
-        note-list-note-dragger-bg-color: $gray-500,
+        note-list-note-dragger-bg-color: variables.$gray-500,
         note-list-note-dragger-box-shadow-color: var(--color-text-dark-primary),
 
   //Note Sheet
         note-sheet-page-list-border-color: unset,
-        note-sheet-page-list-page-hover-bg-color: $primary-200,
+        note-sheet-page-list-page-hover-bg-color: variables.$primary-200,
 
   //Predefined Calendar Colors
-        pre-cal-color: $primary-1000,
-        pre-cal-border-color: $primary-950,
-        pre-cal-border-hover-color: $primary-400,
-        precal-hover-color: $white,
+        pre-cal-color: variables.$primary-1000,
+        pre-cal-border-color: variables.$primary-950,
+        pre-cal-border-hover-color: variables.$primary-400,
+        precal-hover-color: variables.$white,
 
   //Progress Bar
-        progress-bar-bg-color: $gray-300,
-        progress-bar-border-color: $gray-500,
-        progress-bar-fill-color: $tertiary-300,
+        progress-bar-bg-color: variables.$gray-300,
+        progress-bar-border-color: variables.$gray-500,
+        progress-bar-fill-color: variables.$tertiary-300,
 
   //Prose Mirror
         editor-color: var(--color-text-dark-primary),
@@ -222,7 +222,7 @@ $theme: (
         editor-menu-control-bg-hover-color: #f0f0e0,
 
   //Search Box
-        search-box-placeholder-color: $gray-800,
+        search-box-placeholder-color: variables.$gray-800,
         search-box-color: var(--color-text-dark-primary),
 
   //Time Selector
@@ -233,9 +233,9 @@ $theme: (
         time-selector-option-hover-bg-color: #b170bf,
 
   //Toggle
-        toggle-unchecked-image: url($checkboxSVGDark),
-        toggle-checked-image: url($checkboxSVGWhite),
-        toggle-border-color: $gray-900,
+        toggle-unchecked-image: url(variables.$checkboxSVGDark),
+        toggle-checked-image: url(variables.$checkboxSVGWhite),
+        toggle-border-color: variables.$gray-900,
         toggle-checked-bg-color: #c85019,
 
 

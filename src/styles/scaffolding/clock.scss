@@ -1,4 +1,4 @@
-@import "../variables";
+@use "../variables";
 .fsc-clock{
   display: flex;
   flex-direction: row;
@@ -6,8 +6,8 @@
   justify-content: center;
   align-items: center;
   border: 1px solid var(--section-border-color);
-  padding: ($spacer-half*0.5) 0;
-  margin-bottom: $spacer-half;
+  padding: (variables.$spacer-half*0.5) 0;
+  margin-bottom: variables.$spacer-half;
   background-color: var(--section-bg-color);
   color: var(--section-color);
 
@@ -27,7 +27,7 @@
   }
 
   .fsc-animated-clock{
-    margin-right: $spacer-half;
+    margin-right: variables.$spacer-half;
 
     svg{
       width: 1.875rem;

@@ -1,11 +1,11 @@
-@import "mixin/sizing";
-@import "mixin/scrollbar";
+@use "mixin/sizing";
+@use "mixin/scrollbar";
 
 $font-family: 'Roboto', sans-serif;
 $icon-font-family: var(--fa-style-family,"Font Awesome 6 Pro");
 $icon-font-family-brands: var(--fa-style-family,"Font Awesome 6 Brands");
 
-$spacer-half: $spacer * 0.5;       //8px
+$spacer-half: sizing.$spacer * 0.5;       //8px
 $spacer-quarter: $spacer-half * 0.5;    //4px
 
 $primary-50: #E8EFF3;
@@ -115,7 +115,7 @@ $white: #ffffff;
 $fontColor: #2b292a;
 $boxShadowColor: #7a7a7ab5;
 
-$font-size-compact-form-group: pxToRem(14);
+$font-size-compact-form-group: sizing.pxToRem(14);
 
 $checkboxSVGWhite: "data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e";
 $checkboxSVGLight: "data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%28255, 255, 255, 0.5%29'/%3e%3c/svg%3e";

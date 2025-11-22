@@ -1,4 +1,6 @@
-@import "src/styles/variables";
+@use "../variables";
+@use "../mixin/sizing";
+
 .simple-calendar{
   &.window-app{
     .window-content{
@@ -6,19 +8,19 @@
         display: block;
         position: relative;
         font-family: var(--font-family) !important;
-        font-size: pxToRem(14, true);
+        font-size: sizing.pxToRem(14, true);
         border: var(--btn-border);
         border-image: var(--btn-border-image) !important;
         background-image: var(--btn-bg-image) !important;
         padding: 0.15rem 0.48rem;
         border-radius: 3px;
         line-height: 1rem;
-        box-shadow: 1px 1px pxToRem(5) $boxShadowColor;
+        box-shadow: 1px 1px sizing.pxToRem(5) variables.$boxShadowColor;
         z-index: 1;
         cursor: pointer;
 
         i, span{
-          font-size: pxToRem(14, true);
+          font-size: sizing.pxToRem(14, true);
         }
 
         &.fsc-grey{
@@ -204,11 +206,11 @@
 
         .fsc-selector{
           &::after{
-            font-family: $icon-font-family;
+            font-family: variables.$icon-font-family;
             content: "\f0d7";
             -moz-osx-font-smoothing: grayscale;
             -webkit-font-smoothing: antialiased;
-            font-size: pxToRem(12);
+            font-size: sizing.pxToRem(12);
             font-weight: 900;
             font-style: normal;
             font-variant: normal;
@@ -225,10 +227,10 @@
           padding: 0;
           border: var(--btn-border);
           border-image: var(--btn-border-image);
-          font-size: pxToRem(14);
+          font-size: sizing.pxToRem(14);
           li{
             cursor: pointer;
-            padding:.15rem $spacer-half;
+            padding:.15rem variables.$spacer-half;
             border-bottom: 1px solid;
 
             &:last-child{
@@ -242,7 +244,7 @@
           }
           &.fsc-open{
             visibility: visible;
-            max-height: pxToRem(250);
+            max-height: sizing.pxToRem(250);
           }
           &.fsc-closed{
             visibility: hidden;

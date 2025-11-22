@@ -1,4 +1,6 @@
-@import "../variables";
+@use "../variables";
+@use "../mixin/sizing";
+
 .simple-calendar{
   &.window-app{
     .window-content{
@@ -10,13 +12,13 @@
           border: 0;
           border-radius: 0;
           font-family: var(--font-family);
-          font-size: pxToRem(14);
+          font-size: sizing.pxToRem(14);
           display: flex;
           flex-direction: row;
           flex-wrap: nowrap;
           justify-content: space-between;
-          line-height: pxToRem(14);
-          padding: ($spacer * 1.25) ($spacer * .75) $spacer-half;
+          line-height: sizing.pxToRem(14);
+          padding: (sizing.$spacer * 1.25) (sizing.$spacer * .75) variables.$spacer-half;
           margin: 0;
 
 
@@ -31,7 +33,7 @@
           }
 
           .fa-chevron-down{
-            font-size: pxToRem(10);
+            font-size: sizing.pxToRem(10);
             margin-right: -3px;
           }
         }
@@ -39,7 +41,7 @@
           padding: 0;
           list-style: none;
           visibility: hidden;
-          top: pxToRem(42);
+          top: sizing.pxToRem(42);
           position: absolute;
           z-index: 100;
           border: 1px solid var(--multi-select-option-border-color);
@@ -52,7 +54,7 @@
 
 
           li{
-            padding: ($spacer-half * .5) ($spacer * .75);
+            padding: (variables.$spacer-half * .5) (sizing.$spacer * .75);
             background-color: var(--multi-select-option-bg-color);
             color: var(--multi-select-option-color);
             &:hover{
@@ -66,7 +68,7 @@
             }
 
             .fa-solid{
-              width: $spacer;
+              width: sizing.$spacer;
             }
           }
         }

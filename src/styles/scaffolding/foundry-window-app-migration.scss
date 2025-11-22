@@ -1,7 +1,9 @@
-@import "src/styles/variables";
+@use "../variables";
+@use "../mixin/sizing";
+
 .simple-calendar{
   .fsc-migration-wrapper{
-    padding: $spacer-half;
+    padding: variables.$spacer-half;
 
     .fsc-migration-actions{
       list-style: none;
@@ -9,14 +11,14 @@
       padding: 0;
 
       li{
-        margin: $spacer;
+        margin: sizing.$spacer;
         display: flex;
         flex-direction: row;
         flex-wrap: nowrap;
         align-items: center;
       }
       .fsc-status-indicator{
-        margin-right: $spacer;
+        margin-right: sizing.$spacer;
         .fsc-running{
           color: var(--btn-secondary-bg-hover-color);
         }

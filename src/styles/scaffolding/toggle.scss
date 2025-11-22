@@ -1,14 +1,16 @@
-@import "../variables";
+@use "../variables";
+@use "../mixin/sizing";
+
 .simple-calendar{
   &.window-app{
     .window-content{
       form{
         input[type=checkbox]{
           &.fsc-toggle{
-            flex: 0 ($spacer * 2);
-            min-width: ($spacer * 2);
-            height: $spacer;
-            margin: 0.063rem ($spacer-half * .5) 0;
+            flex: 0 (sizing.$spacer * 2);
+            min-width: (sizing.$spacer * 2);
+            height: sizing.$spacer;
+            margin: 0.063rem (variables.$spacer-half * .5) 0;
             background-repeat: no-repeat !important;
             background-position: left center;
             background-size: contain;

@@ -1,8 +1,11 @@
-@import "src/styles/variables";
+@use "../variables";
+@use "../mixin/scrollbar";
+@use "../mixin/sizing";
+
 .simple-calendar{
   font-family: var(--font-family);
   &.window-app{
-    box-shadow: 2px 2px pxToRem(10) #000000ab;
+    box-shadow: 2px 2px sizing.pxToRem(10) #000000ab;
     background: unset;
     border: 0;
     padding: 0;
@@ -20,8 +23,8 @@
       }
     }
     header{
-      font-size: $spacer;
-      border-radius: pxToRem(5) pxToRem(5) 0 0;
+      font-size: sizing.$spacer;
+      border-radius: sizing.pxToRem(5) sizing.pxToRem(5) 0 0;
       border-bottom-width: 0;
       &.window-header{
         background-image: var(--app-header-bg-image);
@@ -30,9 +33,9 @@
         border: var(--app-header-border);
         border-image: var(--app-header-border-image);
         font-size: 1rem;
-        line-height: pxToRem(30);
+        line-height: sizing.pxToRem(30);
         flex: 0 0 var(--app-header-height);
-        padding: 0 pxToRem(8);
+        padding: 0 sizing.pxToRem(8);
         margin: 0;
         position: unset;
         min-height: unset;
@@ -95,7 +98,7 @@
       border: var(--app-border);
       border-image: var(--app-border-image);
       box-shadow: unset;
-      @include scrollbar();
+      @include scrollbar.scrollbar();
     }
   }
 }

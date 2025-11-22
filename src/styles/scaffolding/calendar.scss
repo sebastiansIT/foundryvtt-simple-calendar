@@ -1,22 +1,25 @@
-@import "../variables";
+@use "../variables";
+@use "../mixin/scrollbar";
+@use "../mixin/sizing";
+
 .fsc-year-view-wrapper{
-  max-height: pxToRem(550);
+  max-height: sizing.pxToRem(550);
   overflow: auto;
-  margin-bottom: $spacer-half;
+  margin-bottom: variables.$spacer-half;
 
   .fsc-current-year{
     text-align: center;
     font-size: 1.5rem;
-    margin-bottom: $spacer-half;
+    margin-bottom: variables.$spacer-half;
     span{
-      margin: 0 $spacer;
+      margin: 0 sizing.$spacer;
     }
   }
 
   .fsc-year-view{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    grid-column-gap: $spacer-half;
+    grid-column-gap: variables.$spacer-half;
 
     .fsc-calendar-wrapper{
       position: unset; //This removes the large empty space below the months
@@ -31,15 +34,15 @@
     position: absolute;
     z-index: 100;
     min-width: 100%;
-    margin-top: $spacer-half * .5;
+    margin-top: variables.$spacer-half * .5;
 
     .fsc-context-menu{
       min-width: unset;
     }
     .fsc-description-content{
-      max-height: pxToRem(200);
+      max-height: sizing.pxToRem(200);
       overflow: auto;
-      @include scrollbar();
+      @include scrollbar.scrollbar();
     }
   }
 }
@@ -47,12 +50,12 @@
   background-color: var(--section-bg-color);
   border: 1px solid var(--section-border-color);
   color: var(--section-color);
-  padding: 0 pxToRem(5) $spacer-half;
-  margin: 0 0 $spacer-half;
-  max-height: pxToRem(500);
+  padding: 0 sizing.pxToRem(5) variables.$spacer-half;
+  margin: 0 0 variables.$spacer-half;
+  max-height: sizing.pxToRem(500);
   overflow-y: auto;
   position: relative;
-  @include scrollbar();
+  @include scrollbar.scrollbar();
 
   &.fsc-display-only{
     .fsc-calendar-header{
@@ -89,22 +92,22 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    padding: pxToRem(5) 0 0;
-    margin-bottom: pxToRem(5);
+    padding: sizing.pxToRem(5) 0 0;
+    margin-bottom: sizing.pxToRem(5);
 
     .fsc-current-date{
       display: flex;
       flex-direction: row;
       justify-content: space-between;
       font-size: 1.25rem;
-      margin: 0 auto pxToRem(10);
+      margin: 0 auto sizing.pxToRem(10);
 
       a:first-child{
-        margin: 2px pxToRem(5) 0;
+        margin: 2px sizing.pxToRem(5) 0;
       }
 
       a:last-child{
-        margin: 2px pxToRem(5) 0;
+        margin: 2px sizing.pxToRem(5) 0;
       }
 
       .fsc-month-year{
@@ -122,17 +125,17 @@
       flex-wrap: nowrap;
       justify-content: center;
       align-items: center;
-      margin: pxToRem(-6) auto pxToRem(10);
-      font-size: pxToRem(12);
+      margin: sizing.pxToRem(-6) auto sizing.pxToRem(10);
+      font-size: sizing.pxToRem(12);
       font-style: italic;
       font-weight: 600;
 
       svg{
-        height: pxToRem(15);
-        margin-right: $spacer-quarter;
+        height: sizing.pxToRem(15);
+        margin-right: variables.$spacer-quarter;
       }
       span{
-        margin-right: $spacer-quarter;
+        margin-right: variables.$spacer-quarter;
       }
     }
 
@@ -141,18 +144,18 @@
       flex-direction: row;
       flex-wrap: nowrap;
       justify-content: center;
-      margin-bottom: pxToRem(-5);
+      margin-bottom: sizing.pxToRem(-5);
 
       .fsc-weekday{
-        width: pxToRem(44);
-        padding: 0 2px pxToRem(5);
+        width: sizing.pxToRem(44);
+        padding: 0 2px sizing.pxToRem(5);
         text-align: center;
-        font-size: $spacer;
+        font-size: sizing.$spacer;
         font-weight: 600;
 
         &.fsc-weekend{
-          border-top-right-radius: $spacer-quarter;
-          border-top-left-radius: $spacer-quarter;
+          border-top-right-radius: variables.$spacer-quarter;
+          border-top-left-radius: variables.$spacer-quarter;
         }
       }
     }
@@ -173,10 +176,10 @@
       flex-direction: row;
 
       .fsc-empty-day{
-        width: pxToRem(40);
-        height: pxToRem(40);
+        width: sizing.pxToRem(40);
+        height: sizing.pxToRem(40);
         text-align: center;
-        padding-top: pxToRem(11.2);
+        padding-top: sizing.pxToRem(11.2);
         margin: 0 2px;
       }
 
@@ -184,14 +187,14 @@
         padding: 2px 0;
         .fsc-day{
           position: relative;
-          width: pxToRem(40);
-          height: pxToRem(40);
-          font-size: pxToRem(14);
+          width: sizing.pxToRem(40);
+          height: sizing.pxToRem(40);
+          font-size: sizing.pxToRem(14);
           text-align: center;
-          padding-top: pxToRem(11.2);
+          padding-top: sizing.pxToRem(11.2);
           margin: 0 2px;
           border: 1px solid var(--cal-day-border-color);
-          border-radius: pxToRem(20);
+          border-radius: sizing.pxToRem(20);
           cursor: pointer;
 
           &:hover{
@@ -230,14 +233,14 @@
             right: 0;
             display: flex;
             .fsc-note-count{
-              width: $spacer;
-              height: $spacer;
-              font-size: pxToRem(12);
+              width: sizing.$spacer;
+              height: sizing.$spacer;
+              font-size: sizing.pxToRem(12);
               font-weight: 600;
               margin-right: 2px;
               padding: 1px 1px 1px 2px;
-              border-radius: $spacer-half;
-              box-shadow: 1px 1px pxToRem(5);
+              border-radius: variables.$spacer-half;
+              box-shadow: 1px 1px sizing.pxToRem(5);
               background-color: var(--cal-note-indicator-bg-color);
               color: var(--cal-note-indicator-color);
 
@@ -264,9 +267,9 @@
 
             .fsc-moon-group-wrapper{
               display: flex;
-              margin-right: pxToRem(-6);
+              margin-right: sizing.pxToRem(-6);
               .fa{
-                margin-left: pxToRem(-7);
+                margin-left: sizing.pxToRem(-7);
                 margin-top: 3px;
                 z-index: 1;
                 text-shadow: -2px -1px 0px var(--cal-moon-text-shadow);
@@ -278,20 +281,20 @@
                 position: absolute;
                 z-index: 100;
                 border: 1px solid var(--cal-moon-group-border-color);
-                border-radius: pxToRem(5);
+                border-radius: sizing.pxToRem(5);
                 padding: 0.25rem;
-                width: pxToRem(50);
+                width: sizing.pxToRem(50);
                 &.fsc-top{
-                  top: pxToRem(-5);
+                  top: sizing.pxToRem(-5);
                 }
                 &.fsc-bottom{
                   bottom: 0;
                 }
                 &.fsc-right{
-                  left: pxToRem(-6);
+                  left: sizing.pxToRem(-6);
                 }
                 &.fsc-left{
-                  right: pxToRem(-5);
+                  right: sizing.pxToRem(-5);
                 }
                 .fsc-moon-phase{
                   margin-right: 2px;
@@ -304,14 +307,14 @@
 
             .fsc-moon-phase{
               svg{
-                width: pxToRem(11);
-                height: pxToRem(11);
+                width: sizing.pxToRem(11);
+                height: sizing.pxToRem(11);
                 filter: drop-shadow(0px 0px 1px var(--cal-moon-text-shadow));
               }
-              width: pxToRem(11);
-              height: pxToRem(11);
+              width: sizing.pxToRem(11);
+              height: sizing.pxToRem(11);
               margin-right: 2px;
-              font-size: pxToRem(11);
+              font-size: sizing.pxToRem(11);
             }
           }
         }
@@ -320,16 +323,16 @@
       &.fsc-weekend-round{
         .fsc-day-wrapper{
           &.fsc-weekend{
-            border-top-right-radius: $spacer-quarter;
-            border-top-left-radius: $spacer-quarter;
+            border-top-right-radius: variables.$spacer-quarter;
+            border-top-left-radius: variables.$spacer-quarter;
           }
         }
       }
       &:last-child{
         .fsc-day-wrapper{
           &.fsc-weekend{
-            border-bottom-right-radius: $spacer-quarter;
-            border-bottom-left-radius: $spacer-quarter;
+            border-bottom-right-radius: variables.$spacer-quarter;
+            border-bottom-left-radius: variables.$spacer-quarter;
           }
         }
       }

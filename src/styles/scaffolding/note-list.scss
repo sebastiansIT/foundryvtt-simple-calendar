@@ -1,9 +1,10 @@
-@import "../variables";
+@use "../variables";
+@use "../mixin/scrollbar";
 
 .fsc-note-list {
   overflow-x: hidden;
   overflow-y: auto;
-  @include scrollbar();
+  @include scrollbar.scrollbar();
   .fsc-note{
     padding: 0.25rem 0.5rem;
     display: flex;

@@ -1,4 +1,5 @@
-@import "../variables";
+@use "../variables";
+@use "../mixin/sizing";
 
 .fsc-date-selector{
   position: relative;
@@ -13,24 +14,24 @@
 
   &.fsc-just-time{
     overflow-y: visible;
-    padding: 0 $spacer-half;
+    padding: 0 variables.$spacer-half;
   }
 
   &.left-down{
     left: 0;
-    top: pxToRem(26);
+    top: sizing.pxToRem(26);
   }
   &.left-up{
     left: 0;
-    bottom: pxToRem(26);
+    bottom: sizing.pxToRem(26);
   }
   &.right-down{
     right: 0;
-    top: pxToRem(26);
+    top: sizing.pxToRem(26);
   }
   &.right-up{
     right: 0;
-    bottom: pxToRem(26);
+    bottom: sizing.pxToRem(26);
   }
 
 

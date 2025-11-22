@@ -1,4 +1,4 @@
-@import "../variables";
+@use "../variables";
 $theme: (
   //Font
         font-family: var(--cpr-font-primary),
@@ -113,7 +113,7 @@ $theme: (
         btn-bg-image: unset,
         btn-border: 1px solid,
         btn-border-image: unset,
-        btn-grey-border-color: $gray-500,
+        btn-grey-border-color: variables.$gray-500,
         btn-grey-bg-color: var(--cpr-text-icon-dimmed),
         btn-grey-color: var(--cpr-text-chat-normal),
         btn-grey-bg-hover-color: #adb5bd,

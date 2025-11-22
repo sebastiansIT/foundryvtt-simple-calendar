@@ -1,14 +1,16 @@
-@import "src/styles/variables";
+@use "../variables";
+@use "../mixin/sizing";
+
 .simple-calendar{
   &.window-app.fsc-compact-view {
     header {
-      flex: 0 0 pxToRem(16) !important;
+      flex: 0 0 sizing.pxToRem(16) !important;
       justify-content: flex-end;
       align-content: center;
 
       a.header-button.close {
         i[class^='fa']{
-          font-size: pxToRem(10);
+          font-size: sizing.pxToRem(10);
         }
         padding-top: 2px;
         font-size: 0 !important;
@@ -22,7 +24,7 @@
       position: unset;
       backdrop-filter: unset;
       .fsc-main-wrapper{
-        padding: $spacer-quarter;
+        padding: variables.$spacer-quarter;
         .fsc-control{
           font-size: 0.625rem !important;
           line-height: 0.625rem !important;
@@ -36,20 +38,20 @@
         .fsc-header-add-left{
           position: absolute;
           top: 0;
-          left: $spacer-quarter;
-          height: pxToRem(16);
+          left: variables.$spacer-quarter;
+          height: sizing.pxToRem(16);
           display: flex;
           flex-wrap: nowrap;
           flex-direction: row;
           align-items: center;
           z-index: 1;
           .fsc-season{
-            margin-right: $spacer-half;
-            font-size: pxToRem(12);
-            line-height: pxToRem(16);
+            margin-right: variables.$spacer-half;
+            font-size: sizing.pxToRem(12);
+            line-height: sizing.pxToRem(16);
             text-shadow: 1px 1px 0 black;
             svg{
-              height: pxToRem(12);
+              height: sizing.pxToRem(12);
             }
           }
           .fsc-moons{
@@ -66,13 +68,13 @@
                   flex-wrap: wrap;
                   justify-content: center;
                   position: absolute;
-                  top: pxToRem(-5);
-                  left: pxToRem(-8);
+                  top: sizing.pxToRem(-5);
+                  left: sizing.pxToRem(-8);
                   z-index: 100;
                   border: 1px solid var(--cal-moon-group-border-color);
-                  border-radius: pxToRem(5);
+                  border-radius: sizing.pxToRem(5);
                   padding: 0.25rem;
-                  width: pxToRem(55);
+                  width: sizing.pxToRem(55);
                   background-color: var(--cal-moon-group-bg-color);
                   box-shadow: 1px 1px 5px var(--cal-moon-group-box-shadow-color);
                   .fsc-moon-phase{
@@ -85,11 +87,11 @@
 
             .fsc-moon-group-wrapper{
               display: flex;
-              margin-right: pxToRem(-7);
+              margin-right: sizing.pxToRem(-7);
               .fa{
-                font-size: pxToRem(11);
-                margin-left: pxToRem(-5);
-                margin-top: pxToRem(5);
+                font-size: sizing.pxToRem(11);
+                margin-left: sizing.pxToRem(-5);
+                margin-top: sizing.pxToRem(5);
                 z-index: 1;
                 text-shadow: -3px -1px var(--cal-moon-text-shadow);
               }
@@ -99,12 +101,12 @@
             }
 
             .fsc-moon-phase{
-              height: pxToRem(16);
-              margin-top: pxToRem(2);
+              height: sizing.pxToRem(16);
+              margin-top: sizing.pxToRem(2);
             }
             svg{
-              height: pxToRem(12);
-              width: pxToRem(12);
+              height: sizing.pxToRem(12);
+              width: sizing.pxToRem(12);
               filter: drop-shadow(0px 0px 1px rgba(255, 255, 255, 0.4));
             }
           }
@@ -112,8 +114,8 @@
         .fsc-header-add-right{
           position: absolute;
           top: 0;
-          right: $spacer-quarter + pxToRem(14);
-          height: pxToRem(16);
+          right: variables.$spacer-quarter + sizing.pxToRem(14);
+          height: sizing.pxToRem(16);
           display: flex;
           flex-wrap: nowrap;
           flex-direction: row;
@@ -123,15 +125,15 @@
             flex-wrap: nowrap;
             justify-content: flex-end;
             align-items: stretch;
-            height: pxToRem(16);
-            margin-right: $spacer-quarter;
+            height: sizing.pxToRem(16);
+            margin-right: variables.$spacer-quarter;
             .fsc-control{
               background: unset;
               border: unset;
               border-radius: 0;
               box-shadow: unset;
               margin-bottom: 0;
-              padding: 0 $spacer-quarter;
+              padding: 0 variables.$spacer-quarter;
               &.fsc-grey{
                 color: var(--comapct-header-control-grey);
                 &:hover{
@@ -172,7 +174,7 @@
         }
         .fsc-date{
           flex-basis: 100%;
-          margin-bottom: $spacer-quarter;
+          margin-bottom: variables.$spacer-quarter;
           white-space: nowrap;
           .fsc-date-text{
             width: fit-content;
@@ -185,7 +187,7 @@
           flex-wrap: nowrap;
           align-items: center;
           justify-content: center;
-          margin-bottom: $spacer-quarter;
+          margin-bottom: variables.$spacer-quarter;
           .fsc-clock{
             background-color: rgba(0,0,0,0);
             border: unset;
@@ -194,9 +196,9 @@
 
             .fsc-animated-clock{
               svg{
-                width: pxToRem(20);
-                height: pxToRem(20);
-                margin-bottom: pxToRem(-4);
+                width: sizing.pxToRem(20);
+                height: sizing.pxToRem(20);
+                margin-bottom: sizing.pxToRem(-4);
               }
             }
 
@@ -207,7 +209,7 @@
           .fsc-time-keeper-buttons{
             display: flex;
             width: 2rem;
-            margin-left: $spacer-quarter;
+            margin-left: variables.$spacer-quarter;
             opacity: 0.5;
             transition: opacity 300ms;
             .fsc-control{
@@ -235,11 +237,11 @@
           opacity: 0.5;
           transition: opacity 300ms;
           flex-wrap: nowrap;
-          padding-top: $spacer-quarter;
-          margin: 0 ($spacer-quarter * -1) ($spacer-quarter * -1);
+          padding-top: variables.$spacer-quarter;
+          margin: 0 (variables.$spacer-quarter * -1) (variables.$spacer-quarter * -1);
           justify-content: center;
           .fsc-control-group{
-            margin: 0 ($spacer-half - pxToRem(1)) 0 0;
+            margin: 0 (variables.$spacer-half - sizing.pxToRem(1)) 0 0;
             &:first-child{
               .fsc-control:first-of-type{
                 border-bottom-left-radius: 0;
@@ -269,13 +271,13 @@
           }
         }
         .fsc-side-drawer{
-          top: pxToRem(10);
-          height: calc(100% - #{pxToRem(10)});
+          top: sizing.pxToRem(10);
+          height: calc(100% - #{sizing.pxToRem(10)});
           &.sc-down{
-            min-width: pxToRem(225);
+            min-width: sizing.pxToRem(225);
           }
           &.fsc-open{
-            height: pxToRem(200);
+            height: sizing.pxToRem(200);
             &.sc-down{
               top: 100%;
             }

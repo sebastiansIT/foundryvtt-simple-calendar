@@ -1,4 +1,6 @@
-@import "../variables";
+@use "../variables";
+@use "../mixin/sizing";
+
 .simple-calendar{
   &.window-app{
     //Links
@@ -15,7 +17,7 @@
       background-color: var(--input-bg-color) !important;
       border-color: var(--input-border-color) !important;
       color: var(--input-color) !important;
-      font-size: pxToRem(14);
+      font-size: sizing.pxToRem(14);
       text-align: left;
       &:focus{
         box-shadow: unset;

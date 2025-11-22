@@ -1,4 +1,5 @@
-@import "../variables";
+@use "../variables";
+@use "../mixin/sizing";
 
 .simple-calendar{
   .fsc-category-list, .form-fields.fsc-category-list{
@@ -6,10 +7,10 @@
   }
   .fsc-note-category, label.fsc-note-category, .form-fields .fsc-note-category{
     font-size: 0.725rem;
-    border-radius: pxToRem(7);
+    border-radius: sizing.pxToRem(7);
     padding: .2rem .4rem;
-    margin-right: pxToRem(5);
-    margin-bottom: pxToRem(5);
+    margin-right: sizing.pxToRem(5);
+    margin-bottom: sizing.pxToRem(5);
     display: flex;
     flex-direction: row;
     align-items: center;

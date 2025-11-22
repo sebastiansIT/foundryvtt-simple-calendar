@@ -1,4 +1,6 @@
-@import "../variables";
+@use "../variables";
+@use "../mixin/scrollbar";
+@use "../mixin/sizing";
 
 .simple-calendar{
   &.journal-sheet{
@@ -13,12 +15,12 @@
     }
 
     form{
-      @include scrollbar();
+      @include scrollbar.scrollbar();
       background: unset;
       display: flex;
       flex-direction: column;
       overflow-y: auto;
-      padding: $spacer-half;
+      padding: variables.$spacer-half;
 
       > h1{
         margin: 0;
@@ -26,7 +28,7 @@
         font-family: var(--heading-font-family);
         input{
           height: unset;
-          margin-bottom: $spacer-quarter;
+          margin-bottom: variables.$spacer-quarter;
         }
       }
 
@@ -49,25 +51,25 @@
 
       .fsc-pages{
         width: unset;
-        margin-bottom: $spacer * 0.125;
-        margin-right: $spacer-half;
-        font-size: pxToRem(14);
-        line-height: pxToRem(16);
+        margin-bottom: sizing.$spacer * 0.125;
+        margin-right: variables.$spacer-half;
+        font-size: sizing.pxToRem(14);
+        line-height: sizing.pxToRem(16);
       }
 
       .fsc-editor-container{
         flex: 1;
-        min-height: pxToRem(300);
+        min-height: sizing.pxToRem(300);
         .editor{
-          min-height: pxToRem(300);
+          min-height: sizing.pxToRem(300);
           height: 100%;
           .tox.tox-tinymce{
-            min-height: pxToRem(300);
+            min-height: sizing.pxToRem(300);
           }
         }
 
         .fsc-image-preview{
-          padding: $spacer 0;
+          padding: sizing.$spacer 0;
         }
       }
 
@@ -77,7 +79,7 @@
         flex-direction: row;
         align-items: center;
         justify-content: center;
-        margin-top: $spacer-half;
+        margin-top: variables.$spacer-half;
         *{
           flex: 0 25%;
           margin-top: 0;
@@ -86,10 +88,10 @@
 
       .fsc-note-advance{
         display: inline-block;
-        margin: $spacer-half 0;
+        margin: variables.$spacer-half 0;
         font-size: 1.075rem;
         span{
-          margin-left: $spacer-half;
+          margin-left: variables.$spacer-half;
           font-size: 0.875rem;
         }
       }
@@ -102,7 +104,7 @@
         }
         &.fsc-open{
           visibility: visible;
-          max-height: pxToRem(150);
+          max-height: sizing.pxToRem(150);
         }
       }
     }
@@ -166,9 +168,9 @@
       justify-content: flex-end;
     }
     .fsc-content{
-      @include scrollbar();
+      @include scrollbar.scrollbar();
       overflow: hidden;
-      margin: $spacer-half 0;
+      margin: variables.$spacer-half 0;
 
       section{
         overflow-y: auto;
@@ -177,7 +179,7 @@
       }
 
       .load-pdf{
-        padding: $spacer 0;
+        padding: sizing.$spacer 0;
         button{
           width: unset;
           margin: 0 auto;
@@ -204,7 +206,7 @@
 
       &.flex-ratio{
         position: relative;
-        min-height: pxToRem(400);
+        min-height: sizing.pxToRem(400);
 
         &:before{
           content: "";
@@ -232,7 +234,7 @@
         border: 0;
       }
       figcaption{
-        padding: $spacer-half 0;
+        padding: variables.$spacer-half 0;
         margin: 0;
       }
     }
@@ -244,23 +246,23 @@
     .fsc-pdf-viewer{
       flex-grow: 1;
       width: 100%;
-      min-height: pxToRem(620);
-      flex-basis: pxToRem(620);
+      min-height: sizing.pxToRem(620);
+      flex-basis: sizing.pxToRem(620);
       border: none;
     }
 
     .fsc-page-list{
       top: unset;
-      bottom: pxToRem(40);
-      height: pxToRem(350);
-      left: pxToRem(-32);
+      bottom: sizing.pxToRem(40);
+      height: sizing.pxToRem(350);
+      left: sizing.pxToRem(-32);
       display: flex;
       flex-direction: column;
       border: 1px solid var(--note-sheet-page-list-border-color);
       border-right: 0;
       box-shadow: unset;
-      border-top-left-radius: pxToRem(5);
-      border-bottom-left-radius: pxToRem(5);
+      border-top-left-radius: sizing.pxToRem(5);
+      border-bottom-left-radius: sizing.pxToRem(5);
 
       &.fsc-read-only{
         bottom: 0;
@@ -268,11 +270,11 @@
       }
 
       &.fsc-open{
-        left: pxToRem(-300);
+        left: sizing.pxToRem(-300);
       }
 
       &.fsc-closed{
-        left: pxToRem(-32);
+        left: sizing.pxToRem(-32);
         visibility: visible;
       }
 
@@ -294,7 +296,7 @@
           }
           .fsc-control{
             position: absolute;
-            right: pxToRem(5);
+            right: sizing.pxToRem(5);
             top: 50%;
             transform: translateY(-50%);
             border: 0;
@@ -305,17 +307,17 @@
           }
         }
         .fsc-save{
-          flex: 0 0 pxToRem(45);
+          flex: 0 0 sizing.pxToRem(45);
         }
 
         .fsc-pages{
-          flex: 0 pxToRem(32);
+          flex: 0 sizing.pxToRem(32);
           text-align: center;
         }
       }
 
       .fsc-list-of-pages{
-        @include scrollbar();
+        @include scrollbar.scrollbar();
         padding: 0;
         margin: 0;
         list-style: none;
@@ -323,9 +325,9 @@
         overflow-y: auto;
 
         li{
-          font-size: pxToRem(14);
+          font-size: sizing.pxToRem(14);
           cursor: pointer;
-          padding: $spacer-half;
+          padding: variables.$spacer-half;
           border-bottom: 1px solid;
           display: flex;
           flex-direction: row;
@@ -344,8 +346,8 @@
           &:before{
             content: counters(section, ".") ". ";
             counter-increment: section;
-            margin-right: $spacer-quarter;
-            flex: 0 calc(#{pxToRem(32)} - $spacer-half );
+            margin-right: variables.$spacer-quarter;
+            flex: 0 calc(#{sizing.pxToRem(32)} - variables.$spacer-half );
             text-align: center;
           }
 
