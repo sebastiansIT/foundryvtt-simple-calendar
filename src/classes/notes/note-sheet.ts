@@ -1057,7 +1057,7 @@ export class NoteSheet extends JournalSheet {
 
         //Add and update any pages that remain in our journal page list
         for (let i = 0; i < this.journalPages.length; i++) {
-            const p = pages.find((p) => {
+            const p = pages.find((p: JournalEntryPage) => {
                 return p.id === this.journalPages[i]._id;
             });
             if (p) {
@@ -1067,6 +1067,7 @@ export class NoteSheet extends JournalSheet {
                         {
                             _id: this.journalPages[i]._id,
                             name: this.journalPages[i].name,
+                            system: this.journalPages[i].system,
                             type: this.journalPages[i].type,
                             text: { content: this.journalPages[i].text?.content || "", format: 1, markdown: undefined },
                             src: this.journalPages[i].src || "",
@@ -1074,7 +1075,7 @@ export class NoteSheet extends JournalSheet {
                             video: this.journalPages[i].video
                         }
                     ],
-                    { render: false, renderSheet: false }
+                    { render: false, recursive: false }
                 );
             } else {
                 await this.object.createEmbeddedDocuments(
@@ -1083,6 +1084,7 @@ export class NoteSheet extends JournalSheet {
                         {
                             text: { content: this.journalPages[i].text?.content || "", format: 1, markdown: undefined },
                             name: this.journalPages[i].name,
+                            system: this.journalPages[i].system,
                             type: this.journalPages[i].type,
                             src: this.journalPages[i].src || "",
                             image: { caption: this.journalPages[i].image?.caption || "" },
@@ -1097,7 +1099,7 @@ export class NoteSheet extends JournalSheet {
                             }
                         }
                     ],
-                    { render: false, renderSheet: false }
+                    { render: false, recursive: false }
                 );
             }
         }

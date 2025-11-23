@@ -190,6 +190,7 @@ export default class NoteManager {
             this.notes = {};
             await this.loadNotesFromFolder(this.noteDirectory);
 
+            /* TODO not neccesary anymore? Journal Directory has no member "folders".
             const journalDirectory = (<Game>game).journal?.directory;
             if (journalDirectory) {
                 for (let i = 0; i < journalDirectory.folders.length; i++) {
@@ -198,7 +199,7 @@ export default class NoteManager {
                         await this.loadNotesFromFolder(f);
                     }
                 }
-            }
+            }*/
         }
     }
 
