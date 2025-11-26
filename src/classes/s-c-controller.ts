@@ -328,7 +328,10 @@ export default class SCController {
     public getSceneControlButtons(controls: any[]) {
         if (canUser((<Game>game).user, this.globalConfiguration.permissions.viewCalendar)) {
             const tokenControls = controls.notes;
-            if (tokenControls && Object.prototype.hasOwnProperty.call(tokenControls, "tools")) {
+            if (tokenControls) {
+                if (!tokenControls.tools) {
+                    tokenControls.tools = {};
+                }
                 tokenControls.tools.calendar = ({
                     name: "calendar",
                     title: "FSC.Title",
@@ -343,10 +346,10 @@ export default class SCController {
     /**
      * Checks settings to see if the note directory should be shown or hidden from the journal directory
      */
-    public async renderJournalDirectory(tab: JournalDirectory, jquery: HTMLElement) {
+    public async renderJournalDirectory(tab: JournalDirectory, element: HTMLElement = document) {
         await NManager.createJournalDirectory();
         if (!this.globalConfiguration.showNotesFolder && NManager.noteDirectory) {
-            const folder = jquery.querySelector(`.folder[data-folder-id='${NManager.noteDirectory.id}']`);
+            const folder = element.querySelector(`.folder[data-folder-id='${NManager.noteDirectory.id}']`);
             if (folder) {
                 folder.remove();
             }
@@ -356,9 +359,9 @@ export default class SCController {
     /**
      * Checks settings to see if the note directory should be shown or hidden from the journal sheet directory dropdown
      */
-    public renderJournalSheet(sheet: JournalSheet, jquery: HTMLElement) {
+    public renderJournalSheet(sheet: JournalSheet, element: HTMLElement = document) {
         if (!this.globalConfiguration.showNotesFolder && NManager.noteDirectory) {
-            const option = jquery.querySelector(`option[value='${NManager.noteDirectory.id}']`);
+            const option = element.querySelector(`option[value='${NManager.noteDirectory.id}']`);
             if (option) {
                 option.remove();
             }
@@ -368,10 +371,10 @@ export default class SCController {
     /**
      * Checks to see if the Simple Calendar not directory should be shown and if not removes all Simple Calendar notes from the list of available journal entries.
      * @param config
-     * @param jquery
+     * @param element
      * @param data
      */
-    public renderSceneConfig(config: SceneConfig, jquery: JQuery, data: SceneConfig.Data) {
+    public renderSceneConfig(config: SceneConfig, element: HTMLElement = document, data: SceneConfig.Data) {
         if (!this.globalConfiguration.showNotesFolder && data.journals) {
             for (let i = 0; i < data.journals.length; i++) {
                 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -382,7 +385,7 @@ export default class SCController {
                     if (nd) {
                         // eslint-disable-next-line @typescript-eslint/ban-ts-comment
                         //@ts-ignore
-                        const option = jquery.find(`option[value='${data.journals[i].id}']`);
+                        const option = element.querySelector(`option[value='${data.journals[i].id}']`);
                         if (option) {
                             option.remove();
                         }
@@ -481,30 +484,4 @@ export default class SCController {
             this.activeCalendar.time.combatRunning = !!(combatsInCurrent && combatsInCurrent.length);
         }
     }
-
-    /**
-     * Triggered when a chat message is sent
-     * @param chatLog
-     * @param message
-     * @param chatData
-     */
-    /*public onChatMessage(chatLog: ChatLog, message: string, chatData: ChatMessageData){
-        return ParseChatCommand(message.trim());
-    }*/
-
-    /*public onRenderChatMessage(chatMessage: ChatMessage, html: JQuery, messageData: ChatMessageData){
-        const element = html[0];
-        if(element){
-            const btn = element.querySelector('.fsc-control[data-date]');
-            if(btn){
-                let dateParts = null;
-                try{
-                    dateParts = JSON.parse(btn.getAttribute('data-date') || '');
-                } catch (e: any){
-                    Logger.error(e);
-                }
-                btn.addEventListener('click', showCalendar.bind(null , dateParts, false, 'active'));
-            }
-        }
-    }*/
 }

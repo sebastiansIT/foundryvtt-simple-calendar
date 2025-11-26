@@ -168,16 +168,13 @@ describe("Note Manager Class Tests", () => {
         await NManager.loadNotes();
         expect(NManager.addNoteStub).toHaveBeenCalledTimes(1);
 
-        //@ts-ignore
-        const oldF = game.journal.directory.folders;
-        //@ts-ignore
-        game.journal.directory.folders = [{ folder: { id: "nd" }, contents: [] }];
+        const oldF = game.journal.folders;
+        game.journal.folders = [{ folder: { id: "nd" }, contents: [] }];
 
         await NManager.loadNotes();
         expect(NManager.addNoteStub).toHaveBeenCalledTimes(2);
 
-        //@ts-ignore
-        game.journal.directory.folders = oldF;
+        game.journal.folders = oldF;
     });
 
     test("Show Note", () => {

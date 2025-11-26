@@ -292,83 +292,94 @@ describe("SCController Tests", () => {
     });
 
     test("Get Scene Control Buttons", () => {
-        const controls: any[] = [{ name: "test", tools: [] }];
+        const controls = {
+            test: { 
+                name: "testname",
+                tools: {}
+            }
+        }
+
         const canUserSpy = jest.spyOn(PermUtils, "canUser").mockReturnValue(true);
-        SC.getSceneControlButtons(controls);
-        expect(controls.length).toBe(1);
-        expect(controls[0].tools.length).toBe(0);
-        SC.getSceneControlButtons(controls);
-        expect(controls.length).toBe(1);
-        expect(controls[0].tools.length).toBe(0);
-        controls.push({ name: "notes" });
-        SC.getSceneControlButtons(controls);
-        expect(controls.length).toBe(2);
-        expect(controls[0].tools.length).toBe(0);
-        controls[1].tools = [];
-        SC.getSceneControlButtons(controls);
-        expect(controls.length).toBe(2);
-        expect(controls[0].tools.length).toBe(0);
-        expect(controls[1].tools.length).toBe(1);
+        
+        SC.getSceneControlButtons(controls); // no category "notes" to add calender tool -> unchanged
+        expect(Object.keys(controls).length).toBe(1);
+        expect(Object.keys(controls.test.tools).length).toBe(0);
+        
+        controls.notes = ({ name: "notes" });
+        SC.getSceneControlButtons(controls); // non initialised tools list in category "notes"
+        expect(Object.keys(controls).length).toBe(2);
+        expect(Object.keys(controls.test.tools).length).toBe(0);
+        expect(Object.keys(controls.notes.tools).length).toBe(1);
+        
+        controls.notes.tools = {};
+        SC.getSceneControlButtons(controls); // empty tools list in categoty "notes"
+        expect(Object.keys(controls).length).toBe(2);
+        expect(Object.keys(controls.test.tools).length).toBe(0);
+        expect(Object.keys(controls.notes.tools).length).toBe(1);
+
+        controls.notes.tools = { existing: { name: "existing" } };
+        SC.getSceneControlButtons(controls); // empty tools list in categoty "notes"
+        expect(Object.keys(controls).length).toBe(2);
+        expect(Object.keys(controls.test.tools).length).toBe(0);
+        expect(Object.keys(controls.notes.tools).length).toBe(2);
     });
 
     test("Render Journal Directory", async () => {
         const mockQuery = {
-            find: jest.fn()
+            querySelector: jest.fn()
         };
         const mockFindResult = { remove: jest.fn() };
         jest.spyOn(NManager, "createJournalDirectory").mockImplementation(async () => {});
 
-        //@ts-ignore
+        // First Call of renderJournalDirectory only creates the directory
         await SC.renderJournalDirectory(null, mockQuery);
         expect(NManager.createJournalDirectory).toHaveBeenCalledTimes(1);
-        expect(mockQuery.find).not.toHaveBeenCalled();
+        expect(mockQuery.querySelector).not.toHaveBeenCalled();
 
-        //@ts-ignore
+        // Second Call can hide the, now existing folder from the UI
         NManager.noteDirectory = { id: "" };
-        //@ts-ignore
         await SC.renderJournalDirectory(null, mockQuery);
         expect(NManager.createJournalDirectory).toHaveBeenCalledTimes(2);
-        expect(mockQuery.find).toHaveBeenCalledTimes(1);
+        expect(mockQuery.querySelector).toHaveBeenCalledTimes(1);
 
-        mockQuery.find.mockReturnValueOnce(mockFindResult);
-        //@ts-ignore
+        mockQuery.querySelector.mockReturnValueOnce(mockFindResult);
         await SC.renderJournalDirectory(null, mockQuery);
         expect(NManager.createJournalDirectory).toHaveBeenCalledTimes(3);
-        expect(mockQuery.find).toHaveBeenCalledTimes(2);
+        expect(mockQuery.querySelector).toHaveBeenCalledTimes(2);
         expect(mockFindResult.remove).toHaveBeenCalledTimes(1);
     });
 
     test("Render Journal Sheet", () => {
         const mockQuery = {
-            find: jest.fn()
+            querySelector: jest.fn()
         };
         const mockFindResult = { remove: jest.fn() };
         //@ts-ignore
         SC.renderJournalSheet(null, mockQuery);
-        expect(mockQuery.find).not.toHaveBeenCalled();
+        expect(mockQuery.querySelector).not.toHaveBeenCalled();
         //@ts-ignore
         NManager.noteDirectory = { id: "" };
 
         //@ts-ignore
         SC.renderJournalSheet(null, mockQuery);
-        expect(mockQuery.find).toHaveBeenCalledTimes(1);
+        expect(mockQuery.querySelector).toHaveBeenCalledTimes(1);
 
-        mockQuery.find.mockReturnValueOnce(mockFindResult);
+        mockQuery.querySelector.mockReturnValueOnce(mockFindResult);
         //@ts-ignore
         SC.renderJournalSheet(null, mockQuery);
-        expect(mockQuery.find).toHaveBeenCalledTimes(2);
+        expect(mockQuery.querySelector).toHaveBeenCalledTimes(2);
         expect(mockFindResult.remove).toHaveBeenCalledTimes(1);
     });
 
     test("Render Scene Config", () => {
         const mockQuery = {
-            find: jest.fn()
+            querySelector: jest.fn()
         };
         const mockFindResult = { remove: jest.fn() };
-        mockQuery.find.mockReturnValue(mockFindResult);
+        mockQuery.querySelector.mockReturnValue(mockFindResult);
 
         //@ts-ignore
-        SC.renderSceneConfig({}, mockQuery, { journals: [{ id: "asd", name: "asd" }] });
+        SC.renderSceneConfig({}, document, { journals: [{ id: "asd", name: "asd" }] });
     });
 
     test("Game Paused", () => {

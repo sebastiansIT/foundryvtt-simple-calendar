@@ -31,9 +31,9 @@ export class GameSettings {
     }
 
     static GetUser(userId: string): User | undefined {
-        const users = (<Game>game).users;
+        const users = (<foundry.Game>game).users;
         if (users) {
-            return users.find((u) => {
+            return users.find((u: User) => {
                 return u.id === userId;
             });
         }
@@ -59,7 +59,7 @@ export class GameSettings {
      */
     static Localize(key: string): string {
         if ((<Game>game).i18n) {
-            return (<Game>game).i18n.localize(key);
+            return (<Game>game).i18n?.localize(key) ?? key;
         } else {
             const parts = key.split(".");
             return parts[parts.length - 1];
@@ -71,6 +71,7 @@ export class GameSettings {
      * @param {SettingNames} setting The name of the setting to get
      */
     static GetBooleanSettings(setting: SettingNames): boolean {
+        // @ts-ignore
         return <boolean>(<Game>game).settings.get(ModuleName, setting);
     }
 
@@ -79,6 +80,7 @@ export class GameSettings {
      * @param {SettingNames} setting The name of the setting to get
      */
     static GetObjectSettings(setting: SettingNames): object {
+        // @ts-ignore
         return <object>(<Game>game).settings.get(ModuleName, setting);
     }
 
@@ -87,6 +89,7 @@ export class GameSettings {
      * @param {SettingNames} setting The name of the setting to get
      */
     static GetStringSettings(setting: SettingNames | string): string {
+        // @ts-ignore
         return <string>(<Game>game).settings.get(ModuleName, setting);
     }
 
@@ -95,6 +98,7 @@ export class GameSettings {
      * @param {SettingNames} setting The name of the setting to get
      */
     static GetNumericSettings(setting: SettingNames | string): number {
+        // @ts-ignore
         return <number>(<Game>game).settings.get(ModuleName, setting);
     }
 
@@ -108,6 +112,7 @@ export class GameSettings {
             save = true;
         }
         if (save) {
+            // @ts-ignore
             return await (<Game>game).settings.set(ModuleName, setting, data).then(() => {
                 return true;
             });
@@ -125,6 +130,7 @@ export class GameSettings {
             save = true;
         }
         if (save) {
+            // @ts-ignore
             return await (<Game>game).settings.set(ModuleName, setting, data).then(() => {
                 return true;
             });
@@ -142,6 +148,7 @@ export class GameSettings {
             save = true;
         }
         if (save) {
+            // @ts-ignore
             return await (<Game>game).settings.set(ModuleName, setting, data).then(() => {
                 return true;
             });
@@ -167,6 +174,7 @@ export class GameSettings {
         if (save) {
             const currentSettings = GameSettings.GetObjectSettings(setting);
             if (JSON.stringify(data) !== JSON.stringify(currentSettings)) {
+                // @ts-ignore
                 return await (<Game>game).settings.set(ModuleName, setting, data).then(() => {
                     return true;
                 });
